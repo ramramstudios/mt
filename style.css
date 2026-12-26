@@ -1,0 +1,72 @@
+:root {
+  color-scheme: dark;
+  --black: #111314;
+  --white: #f5ecc2;
+  --orange: #d96629;
+  --teal: #0093a5;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+h1 { font-size: 2rem; line-height: 1.2; }
+.sub { margin: 0.5rem 0 2rem; }
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+}
+
+label { font-weight: 600; }
+
+input, select {
+  display: block;
+  width: 100%;
+  height: 2.75rem;
+  margin: 0.25rem 0;
+  padding: 0 0.75rem;
+  background: var(--black);
+  color: var(--white);
+  border: 2px solid var(--teal);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 400;
+}
+
+input::placeholder { color: var(--white); opacity: 0.5; }
+
+input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+small { font-weight: 400; opacity: 0.8; }
+
+.result {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--teal);
+}
+
+output {
+  display: block;
+  color: var(--orange);
+  font-size: clamp(2.75rem, 14vw, 5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+ul { margin-top: 1rem; padding: 0; list-style: none; }

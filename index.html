@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mt</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section aria-labelledby="k401-title">
+      <h1 id="k401-title">Max out your 401k</h1>
+      <p class="sub"><span id="year"></span> limit, under 50: <strong id="limit"></strong></p>
+
+      <form id="k401-form">
+        <label>
+          Contributed so far
+          <input id="contributed" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+          <small>Your own contributions, not the employer match</small>
+        </label>
+        <label>
+          Gross check
+          <input id="gross" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+          <small>Before taxes and deductions</small>
+        </label>
+        <label>
+          How often you get paid
+          <select id="frequency">
+            <option value="52">Weekly (52 checks)</option>
+            <option value="26" selected>Biweekly (26 checks)</option>
+            <option value="24">Twice a month (24 checks)</option>
+            <option value="12">Monthly (12 checks)</option>
+          </select>
+        </label>
+        <label>
+          Checks left this year
+          <input id="checks-left" type="number" min="0" max="53" step="1" inputmode="numeric">
+          <small>Estimated from today's date. Correct it if it's off.</small>
+        </label>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <p>Contribute</p>
+        <output id="percent">–</output>
+        <p id="detail"></p>
+        <ul id="whole"></ul>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
