@@ -46,7 +46,70 @@
         <ul id="whole"></ul>
       </div>
     </section>
+
+    <section aria-labelledby="balancer-title">
+      <h2 id="balancer-title">Balance your accounts</h2>
+      <p class="sub">Where to move money once your check lands in checking</p>
+
+      <form id="balancer-form">
+        <label>
+          Checking goal
+          <input id="goal" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="2000">
+          <small>What checking should end up with</small>
+        </label>
+        <label>
+          Check amount
+          <input id="check" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+          <small>What was deposited</small>
+        </label>
+        <label>
+          Checking before the check
+          <input id="before" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+          <small>Leave blank if it was at your goal</small>
+        </label>
+        <fieldset>
+          <legend>Credit card 1</legend>
+          <label>
+            Owed
+            <input id="cc1-owed" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+          </label>
+          <label>
+            Pay %
+            <input id="cc1-percent" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="100">
+          </label>
+          <label>
+            Or exact amount
+            <input id="cc1-pay" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+          </label>
+        </fieldset>
+        <fieldset>
+          <legend>Credit card 2</legend>
+          <label>
+            Owed
+            <input id="cc2-owed" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+          </label>
+          <label>
+            Pay %
+            <input id="cc2-percent" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00" value="100">
+          </label>
+          <label>
+            Or exact amount
+            <input id="cc2-pay" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+          </label>
+        </fieldset>
+      </form>
+
+      <div class="result" aria-live="polite">
+        <dl>
+          <div><dt>Credit card 1</dt><dd id="cc1-out">–</dd></div>
+          <div><dt>Credit card 2</dt><dd id="cc2-out">–</dd></div>
+          <div><dt id="savings-label">Savings</dt><dd id="savings-out">–</dd></div>
+        </dl>
+        <p id="balancer-detail"></p>
+      </div>
+    </section>
   </main>
   <script src="app.js"></script>
+  <script src="balancer.js"></script>
 </body>
 </html>

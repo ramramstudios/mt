@@ -1,5 +1,5 @@
 const LIMIT_YEAR = 2027;
-const MAX_401K_UNDER_50 = 25000;
+const MAX_401K_UNDER_50 = 25500;
 
 // Share of the year still ahead, times checks per year. Before LIMIT_YEAR
 // starts that is every check; after it ends, none.
