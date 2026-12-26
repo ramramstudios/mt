@@ -31,8 +31,8 @@ function updateBalancer() {
     ['cc1-out', 'cc2-out', 'savings-out'].forEach((id) => { $(id).textContent = '–'; });
     $('savings-label').textContent = 'Savings';
     $('balancer-detail').textContent = $('check').value === ''
-      ? 'Enter your check to see where to move money.'
-      : 'Check the numbers above.';
+      ? ''
+      : 'Invalid number';
     return;
   }
 
@@ -48,8 +48,8 @@ function updateBalancer() {
 
   const overpaid = CARDS.some((card, i) => payments[i] > cents(`${card}-owed`));
   $('balancer-detail').textContent =
-    `Checking should show ${usd((before + check) / 100)} now, and ${usd(goal / 100)} after these moves.`
-    + (overpaid ? ' You\'re paying a card more than you owe on it.' : '');
+    `Checking: ${usd((before + check) / 100)} → ${usd(goal / 100)}`
+    + (overpaid ? ' · Paying more than owed' : '');
 }
 
 $('balancer-form').addEventListener('input', (e) => {

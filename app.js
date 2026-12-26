@@ -30,29 +30,29 @@ function show(percent, detail, whole = []) {
 
 function wholePercentLine(percent, contributed, gross, checksLeft) {
   const diff = contributed + (gross * checksLeft * percent) / 100 - MAX_401K_UNDER_50;
-  if (Math.abs(diff) < 0.005) return `${percent}% hits the limit exactly`;
-  return `${percent}% ends the year ${usd(Math.abs(diff))} ${diff < 0 ? 'under' : 'over'} the limit`;
+  if (Math.abs(diff) < 0.005) return `${percent}% → exact`;
+  return `${percent}% → ${usd(Math.abs(diff))} ${diff < 0 ? 'under' : 'over'}`;
 }
 
 function update() {
-  if (!$('k401-form').checkValidity()) return show('–', 'Check the numbers above.');
+  if (!$('k401-form').checkValidity()) return show('–', 'Invalid number');
 
   const contributed = Number($('contributed').value);
   const gross = Number($('gross').value);
-  const checksLeft = Number($('checks-left').value);
+  const checksLeft = estimateChecksLeft(Number($('frequency').value));
 
   if (contributed > MAX_401K_UNDER_50) {
-    return show('0.000%', `You're ${usd(contributed - MAX_401K_UNDER_50)} over the limit.`);
+    return show('0.000%', `${usd(contributed - MAX_401K_UNDER_50)} over the max`);
   }
-  if (contributed === MAX_401K_UNDER_50) return show('0.000%', "You've hit the limit for the year.");
-  if (!gross) return show('–', 'Enter your gross check to see your percentage.');
-  if (!checksLeft) return show('–', 'No checks left this year.');
+  if (contributed === MAX_401K_UNDER_50) return show('0.000%', 'Maxed out');
+  if (!gross) return show('–', '');
+  if (!checksLeft) return show('–', 'No checks left this year');
 
   const percent = percentToMax(contributed, gross, checksLeft);
   if (percent > 100) {
     const total = contributed + gross * checksLeft;
     return show(`${percent.toFixed(3)}%`,
-      `That's more than your whole check. Even at 100% you'd end the year at ${usd(total)}.`);
+      `Can't max out: 100% → ${usd(total)}`);
   }
 
   // The tolerance keeps float noise from splitting an exact whole percentage.
@@ -60,19 +60,13 @@ function update() {
   const above = Math.ceil(percent - 1e-9);
   show(
     `${percent.toFixed(3)}%`,
-    `${usd((gross * percent) / 100)} from each of your ${checksLeft} remaining checks reaches ${usd(MAX_401K_UNDER_50)}.`,
+    `${usd((gross * percent) / 100)} × ${checksLeft} ${checksLeft === 1 ? 'check' : 'checks'} left`,
     [...new Set([below, above])].map((p) => wholePercentLine(p, contributed, gross, checksLeft)),
   );
 }
 
-function resetChecksLeft() {
-  $('checks-left').value = estimateChecksLeft(Number($('frequency').value));
-}
-
 $('year').textContent = LIMIT_YEAR;
 $('limit').textContent = usd(MAX_401K_UNDER_50);
-$('frequency').addEventListener('change', () => { resetChecksLeft(); update(); });
 $('k401-form').addEventListener('input', update);
 $('k401-form').addEventListener('submit', (e) => e.preventDefault());
-resetChecksLeft();
 update();
