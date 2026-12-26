@@ -1,12 +1,9 @@
-// Share of the year still ahead, times checks per year. Once the year has no
-// checks left, plan for all of next year's.
 function estimateChecksLeft(checksPerYear, now = new Date()) {
   const start = new Date(now.getFullYear(), 0, 1);
   const end = new Date(now.getFullYear() + 1, 0, 1);
   return Math.round(((end - now) / (end - start)) * checksPerYear) || checksPerYear;
 }
 
-// Percent of each remaining check that lands exactly on the max.
 function percentToMax(max, contributed, gross, checksLeft) {
   return ((max - contributed) / (gross * checksLeft)) * 100;
 }
@@ -51,7 +48,6 @@ function update() {
       `Can't max out: 100% → ${usd(total)}`);
   }
 
-  // The tolerance keeps float noise from splitting an exact whole percentage.
   const below = Math.floor(percent + 1e-9);
   const above = Math.ceil(percent - 1e-9);
   show(

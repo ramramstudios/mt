@@ -1,14 +1,10 @@
-// Uses $ and usd from app.js. All math is in whole cents.
 const CARDS = ['cc1', 'cc2'];
 const cents = (id) => Math.round(Number($(id).value) * 100);
 
-// The check is already in checking. Whatever is left above the goal after the
-// card payments goes to savings; a negative result has to come from savings.
 function toSavings({ before, check, payments, goal }) {
   return before + check - payments.reduce((sum, p) => sum + p, 0) - goal;
 }
 
-// The percent and the exact amount drive each other; the last one typed wins.
 function syncCard(card, edited) {
   const percent = $(`${card}-percent`);
   const pay = $(`${card}-pay`);
