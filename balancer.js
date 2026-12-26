@@ -26,6 +26,8 @@ function updateBalancer() {
   const goalText = $('goal').value;
   $('before').placeholder = goalText || '0.00';
 
+  $('savings-detail').textContent = '';
+
   const ready = $('check').value !== '' && $('balancer-form').checkValidity();
   if (!ready) {
     ['cc1-out', 'cc2-out', 'savings-out'].forEach((id) => { $(id).textContent = '–'; });
@@ -40,16 +42,23 @@ function updateBalancer() {
   const before = $('before').value === '' ? goal : cents('before');
   const check = cents('check');
   const payments = CARDS.map((card) => cents(`${card}-pay`));
-  const savings = toSavings({ before, check, payments, goal });
+  const moved = toSavings({ before, check, payments, goal });
 
   CARDS.forEach((card, i) => { $(`${card}-out`).textContent = usd(payments[i] / 100); });
-  $('savings-label').textContent = savings < 0 ? 'Savings → checking' : 'Checking → savings';
-  $('savings-out').textContent = usd(Math.abs(savings) / 100);
+  $('savings-label').textContent = moved < 0 ? 'Savings → checking' : 'Checking → savings';
+  $('savings-out').textContent = usd(Math.abs(moved) / 100);
 
   const overpaid = CARDS.some((card, i) => payments[i] > cents(`${card}-owed`));
   $('balancer-detail').textContent =
     `Checking: ${usd((before + check) / 100)} → ${usd(goal / 100)}`
     + (overpaid ? ' · Paying more than owed' : '');
+
+  if ($('savings').value !== '') {
+    const savings = cents('savings');
+    $('savings-detail').textContent =
+      `Savings: ${usd(savings / 100)} → ${usd((savings + moved) / 100)}`
+      + (savings + moved < 0 ? ' · Not enough' : '');
+  }
 }
 
 $('balancer-form').addEventListener('input', (e) => {

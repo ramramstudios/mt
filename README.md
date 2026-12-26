@@ -32,4 +32,4 @@ After changing a file, refresh the page. There is no build step.
 
 ## Yearly update
 
-The 401k limit and its year are the first two lines of `app.js`.
+The 401k max can be changed on the page. Its default is the `value` of the `max` field in `index.html`.

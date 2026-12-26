@@ -10,7 +10,6 @@
   <main>
     <section class="k401" aria-labelledby="k401-title">
       <h1 id="k401-title">401k</h1>
-      <p class="sub"><span id="year"></span> max <span id="limit"></span></p>
 
       <form id="k401-form">
         <label>
@@ -29,6 +28,10 @@
             <option value="24">Twice a month</option>
             <option value="12">Monthly</option>
           </select>
+        </label>
+        <label>
+          Max
+          <input id="max" type="number" min="1" step="0.01" inputmode="decimal" value="25500" required>
         </label>
       </form>
 
@@ -54,6 +57,10 @@
         <label>
           Checking before check
           <input id="before" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
+        </label>
+        <label>
+          Savings
+          <input id="savings" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.00">
         </label>
         <fieldset>
           <legend>Card 1</legend>
@@ -94,6 +101,7 @@
           <div><dt id="savings-label">Savings</dt><dd id="savings-out">–</dd></div>
         </dl>
         <p id="balancer-detail"></p>
+        <p id="savings-detail"></p>
       </div>
     </section>
   </main>
